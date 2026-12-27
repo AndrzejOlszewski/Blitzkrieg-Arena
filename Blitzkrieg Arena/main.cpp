@@ -5,18 +5,26 @@ int main() {
 
 	sf::RenderWindow win(sf::VideoMode({ 1080, 1080 }), "BlitzKriegArena");
 
+
+
 	sf::Texture tank;
+	sf::Texture M6Tank;
 	sf::Clock clock;
 	float speed = 300.f;
 
-	// Removed the semicolon at the end of the if line
 	if (!tank.loadFromFile("Assets/KV-2_preview.png"))
 	{
 		std::cout << "Error tank didnt load" << std::endl;
 		return -1;
 	}
 
+	if (!M6Tank.loadFromFile("Assets/M-6_preview.png"))
+	{
+		std::cout << "Error M6 tank didnt load" << std::endl;
+	}
+
 	sf::Sprite tankSprite(tank);
+	sf::Sprite m6TankSprite(M6Tank);
 
 	while (win.isOpen())
 	{
@@ -30,12 +38,13 @@ int main() {
 		}
 
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) tankSprite.move({ 0.f, -speed * dt });
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) tankSprite.move({ 0.f,  speed * dt }); // Positive Y = Down
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) tankSprite.move({ 0.f,  speed * dt }); 
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) tankSprite.move({ -speed * dt, 0.f });
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) tankSprite.move({ speed * dt, 0.f }); // Positive X = Right
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) tankSprite.move({ speed * dt, 0.f });
 
 		win.clear();
 		win.draw(tankSprite);
+		win.draw(m6TankSprite);
 		win.display();
 	}
 
